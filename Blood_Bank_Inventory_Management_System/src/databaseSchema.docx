@@ -1,0 +1,11 @@
+Database Schema – BloodUnit
+
+Field            Data Type
+bloodUnitId      Long (PK)
+bloodGroup       String
+componentType    String
+unitQuantity     Integer
+donorName        String
+collectionDate   LocalDate
+expiryDate       LocalDate
+storageLocation  String
