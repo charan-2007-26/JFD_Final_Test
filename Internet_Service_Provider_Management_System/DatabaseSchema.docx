@@ -1,0 +1,11 @@
+Database Schema – InternetPlan
+
+Field           Data Type
+planId          Long (PK)
+planName        String
+speedMbps       Integer
+monthlyPrice    Double
+dataLimitGB     Integer
+validityDays    Integer
+connectionType  String
+isActive        Boolean

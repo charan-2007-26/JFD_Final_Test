@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISP Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Internet Service Provider Management</h1>
+
+        <!-- Add / Update Plan Form -->
+        <div class="card form-card">
+            <h2 id="form-title">Add New Internet Plan</h2>
+            <form id="plan-form">
+                <input type="hidden" id="planID">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="planName">Plan Name</label>
+                        <input type="text" id="planName" placeholder="e.g., Ultra Gig 300" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="speedMbps">Speed (Mbps)</label>
+                        <input type="number" id="speedMbps" placeholder="e.g., 300" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="monthlyPrice">Monthly Price (₹)</label>
+                        <input type="number" step="0.01" id="monthlyPrice" placeholder="e.g., 1199.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataLimitGB">Data Limit (GB)</label>
+                        <input type="number" id="dataLimitGB" placeholder="e.g., 5000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="validityDays">Validity (Days)</label>
+                        <input type="number" id="validityDays" placeholder="e.g., 30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="connectionType">Connection Type</label>
+                        <select id="connectionType" required>
+                            <option value="Fiber">Fiber</option>
+                            <option value="Broadband">Broadband</option>
+                            <option value="Wireless">Wireless</option>
+                            <option value="Satellite">Satellite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="isActive" checked>
+                    <label for="isActive">Plan is Active</label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" id="submit-btn" class="btn primary">Add Plan</button>
+                    <button type="button" id="cancel-btn" class="btn secondary hidden" onclick="resetForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search by Plan ID -->
+        <div class="card search-card">
+            <h2>Search Plan by ID</h2>
+            <div class="search-box">
+                <input type="number" id="searchId" placeholder="Enter Plan ID">
+                <button class="btn primary" onclick="searchPlanById()">Search</button>
+                <button class="btn secondary" onclick="fetchAllPlans()">Show All</button>
+            </div>
+        </div>
+
+        <!-- Plans Table -->
+        <div class="card table-card">
+            <h2>Available Internet Plans</h2>
+            <p id="status-msg"></p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Plan Name</th>
+                            <th>Speed</th>
+                            <th>Price</th>
+                            <th>Data Limit</th>
+                            <th>Validity</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="plans-table-body">
+                        <!-- Rows populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
